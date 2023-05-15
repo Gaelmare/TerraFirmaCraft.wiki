@@ -30,6 +30,7 @@ For all things, the [Field Guide](https://terrafirmacraft.github.io/Field-Guide/
 - There are three types of bushes
 - Stationary bushes work much like the old bushes, but also duplicate themselves when they are grown
 - Spreading bushes are larger structures that spread gradually over the environment
+- Spreading bushes can be propagated via cutting canes off and planting.
 - Waterlogged bushes are stationary bushes that are placed underwater
 - Berry bushes fruit during their preferred season and appear dead in the offseason.
 - Berry bushes can die if the climate is wrong.
@@ -61,6 +62,7 @@ For all things, the [Field Guide](https://terrafirmacraft.github.io/Field-Guide/
 - Recipes are generic to a unique fluid input + catalyst, instead of being hardcoded
 - Blooms are always 100mB, and the rest is discarded.
 - The bloom block is mined repeatedly to drop the bloom item (specified by the recipe)
+- Everything iron melts into cast iron. 
 
 **Powderkegs**
 
@@ -72,12 +74,14 @@ For all things, the [Field Guide](https://terrafirmacraft.github.io/Field-Guide/
 - Barrels can be placed sideways
 - Sideways barrels can pour into a barrel directly below.
 - Sideways barrels can be stacked vertically with use of a Barrel Rack
+- Tannin requires 1 log per bucket
 
 **Sluice**
 - Sluices only take the last block of a water stream in the top.
 - Sluices only work on gravel 'deposit' blocks, found in streams and lakes, and has nothing to do with chunk data.
 - Deposit blocks convert 55% of the time into ore, and less often rocks, and much less often gems.
 - The gems dropped are tied to the rock type of the deposit block.
+- Deposit blocks are copper, gold, silver, and cassiterite. Platinum has been removed.
 
 **Pan**
 - Panning works the same as sluicing, but is slower and drops ore only half the time.
@@ -160,9 +164,11 @@ For all things, the [Field Guide](https://terrafirmacraft.github.io/Field-Guide/
 **New Features**
 
 - More base land terrain types (biomes), including badlands, inverted badlands, mountain rivers/lakes, plateau.
-- Rivers have current and flow from inland to the ocean.
+- Rivers have current and flow from inland to the ocean, although without changing elevations. This may result in deep canyons or even underground rivers.
 - There are more plants, and more plant types, including hanging/twisting vines like vanilla
 - There are underwater plants including grasses, kelp, and tree kelp (like chorus plants)
+- Edible cattail and water taro roots may be harvested with a knife
+- Seaweed is edible if cooked
 - Roofs of caves spawn with hardened stone, which doesn't trigger collapses
 - Added icebergs
 - Added frozen caves, and jungle vegetation caves
@@ -170,13 +176,21 @@ For all things, the [Field Guide](https://terrafirmacraft.github.io/Field-Guide/
 - Worldgen follows a plate tectonics simulation
 - Added the 'cave update' caves
 - Veins spawn with mixed quality (poor, normal, rich) or even mixed with other minerals
+- Previously spherical ore veins have more sophisticated shapes
+- Deeper ore veins may be richer 
 - Hot springs can spawn 'inactive' (without water) in geologically dead regions
-- In deep ocean trenches, magma hot springs spawn with bubble columns
+- In deep ocean trenches, magma hot springs spawn with bubble columns pushing upwards
 - Added dead trees, as well as large 'old growth' trees that aren't growable.
 - Soil depth is partially based on the slope of the terrain
+- World extends from -64 to 256. Sea level is 63.
+- Fresh water lakes may occur at higher elevations.
+- Most areas have only two rock layers, with the top layer occurring in the mountains
+- Igneous intrusive rock types do not spawn in the top layer
 - Worldgen automatically simulates collapses and removes/collapses blocks to prevent lag on worldgen time
 - Re-added sylvite for use as fertilizer
 - Instead of flat placed items, groundcover blocks spawn.
+- Fresh water is vanilla water
+- Spring water is infinite
 
 
 ### Entities
@@ -186,7 +200,7 @@ For all things, the [Field Guide](https://terrafirmacraft.github.io/Field-Guide/
 - Some entities are missing, some entities are new.
 - A lot of vanilla entities have had tfc versions added (pandas, rabbits, etc)
 - Added aquatic mobs, including fish, jellyfish, shellfish, and orcas.
-- Added the glow squid as the octopeteuthis, which drops glow ink. Added glow arrows. These entities actually glow in world.
+- Added the glow squid as the octopoteuthis, which drops glow ink. Added glow arrows. These entities actually glow in world.
 - Squid can vary in size
 - Predators/prey/livestock have much more sophisticated AI.
 
@@ -201,16 +215,40 @@ For all things, the [Field Guide](https://terrafirmacraft.github.io/Field-Guide/
 - Livestock drop more based on size/familiarity/attack damage of killer
 - Livestock become old based on being used (breeding, milking, shearing) rather than time
 - Old horses are slow
-- Animals have different food that they take. In general it is much more broad, and some animals eat rotten food.
-- Added rats, that steal food left in chests
+- Animals have different food that they take. In general, it is much more broad and some animals eat rotten food.
+- Added rats that steal food left in chests.
 - Added cats and dogs, with a sophisticated commanding system. They are obtained from wolves/ocelots
 
 ### Mechanics/Balance
 
 **Player**
+- Grass and snow slow the player.
 - Added the exhaustion effect, for when you have 1 heavy/huge item. The overburdened effect is for having two.
 - Heavy/huge blocks can be moved in minecarts (eg. barrels, anvils)
-- Players lose thirst faster in hot regions
+- Players lose thirst faster in hot regions.
+- Skills are removed. See the prospecting, animals, forging, and crops sections for the replacement mechanics.
+- 
+
+**Mining**
+- Horizontal support beams support a 9x5x9(xyz) area
+- Horizontal beams can be placed at any height instead of requiring at least three vertical supports.
+- Collapses work differently. There are three categories of blocks: triggering, starting, and collapsing blocks.
+- Ores can trigger, collapse and lose quality.
+- Chiseled (smoothed) blocks can collapse.
+- Particles drift down from unsupported collapse starting blocks.
+- 
+
+**Forge**
+- Forging bonuses apply to tools which are smithed using close to the fewest number of moves. Even poorly forged tools are better than cast tools.
+- Small vessels keep internal track of their metal contents, allowing for alloying via melting ores in the forge and catching them in a side slot.
+- Can pour one type of metal into a vessel holding another type
+- Vessels will not allow access to items in their inventory if too hot
+- Flux is available from some sea creatures
+- 
+
+**Prospecting**
+- False negative chance depends on the tier and quality of the tool.
+- Prospecting results count only one quality of ore if in a mixed vein.
 
 **Recipes**
 - Too many to list.
@@ -224,11 +262,12 @@ For all things, the [Field Guide](https://terrafirmacraft.github.io/Field-Guide/
 **Trees**
 - Trees drop leaves/sticks on the ground in the fall and when broken.
 - Some trees change fall colors in the fall.
-- Trees with more leaves drop fewer saplings per leaf but roughly the same per tree
+- Trees with more leaves drop fewer saplings per leaf but roughly the same per tree.
+- Dead and fallen trees may spawn.
 
 **Gems**
 - Gem grades have been removed
 
 **Misc**
 - Hot items render a bar showing their heat level.
-- Eggs render a bar showing their hatch progress
+- Eggs render a bar showing their hatch progress.
